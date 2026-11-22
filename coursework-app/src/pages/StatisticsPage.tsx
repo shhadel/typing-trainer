@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Card, EmptyState, PageTitle, StatCard } from '@typing-trainer/ui'
+import type { ReactElement } from 'react'
 import { readResults } from '../data/demoData.ts'
 
 export default function StatisticsPage(): ReactElement {
@@ -8,6 +8,7 @@ export default function StatisticsPage(): ReactElement {
   const best = results.reduce((max, item) => Math.max(max, item.cpm || 0), 0)
   const avgAccuracy = results.length ? Math.round(results.reduce((sum, item) => sum + item.accuracy, 0) / results.length) : 0
   const totalErrors = results.reduce((sum, item) => sum + item.rawErrors, 0)
+
   return <>
     <PageTitle eyebrow="ТВОЙ ПРОГРЕСС" title="Результаты заездов" description="Каждый заезд помогает увидеть, как меняются скорость и точность."
       action={

@@ -68,6 +68,7 @@ export function readResults(): TrainingResult[] {
 
 export function addResult(result: TrainingResult): TrainingResult[] {
   const results = [result, ...readResults()].slice(0, 100)
+
   localStorage.setItem(RESULTS_KEY, JSON.stringify(results))
 
   return results

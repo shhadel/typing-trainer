@@ -1,6 +1,6 @@
-import type { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { Card, PageTitle } from '@typing-trainer/ui'
+import type { ReactElement } from 'react'
 import { practiceTexts } from '../data/demoData.ts'
 
 export default function TextsPage(): ReactElement {

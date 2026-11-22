@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Outlet } from 'react-router-dom'
+import type { ReactElement } from 'react'
 import SidebarNav from './SidebarNav.tsx'
 
 export default function AppLayout(): ReactElement {

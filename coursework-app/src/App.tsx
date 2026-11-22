@@ -1,5 +1,5 @@
-import type { ReactElement } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
+import type { ReactElement } from 'react'
 import AppLayout from './components/AppLayout.tsx'
 import HomePage from './pages/HomePage.tsx'
 import TrainingPage from './pages/TrainingPage.tsx'
@@ -10,6 +10,7 @@ import NotFoundPage from './pages/NotFoundPage.tsx'
 
 function TrainingRoute(): ReactElement {
   const location = useLocation()
+
   return <TrainingPage key={location.search} />
 }
 

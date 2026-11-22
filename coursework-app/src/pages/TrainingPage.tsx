@@ -1,9 +1,9 @@
-import type { KeyboardEvent, ReactElement } from 'react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
-import { addResult, practiceTexts, readResults } from '../data/demoData.ts'
+import type { KeyboardEvent, ReactElement } from 'react'
 import type { TrainingResult } from '../data/demoData.ts'
+import { addResult, practiceTexts, readResults } from '../data/demoData.ts'
 import PracticeText from '../components/PracticeText.tsx'
 import RaceTrack from '../components/RaceTrack.tsx'
 
@@ -24,6 +24,7 @@ export default function TrainingPage(): ReactElement {
   useEffect(() => {
     if (!startedAt || result) return undefined
     const timer = window.setInterval(() => setElapsed((Date.now() - startedAt) / 1000), 100)
+
     return () => window.clearInterval(timer)
   }, [startedAt, result])
 
@@ -39,6 +40,7 @@ export default function TrainingPage(): ReactElement {
       rawErrors: errors, remainingErrors: finalErrors,
       createdAt: new Date().toISOString(),
     }
+
     addResult(attempt)
     setResult(attempt)
     setElapsed(seconds)
@@ -49,6 +51,7 @@ export default function TrainingPage(): ReactElement {
     if (!startedAt) setStartedAt(Date.now())
     setTotal((count) => count + 1)
     const expected = target[value.length]
+
     if (event.key === expected) setCorrect((count) => count + 1)
     else setErrors((count) => count + 1)
   }

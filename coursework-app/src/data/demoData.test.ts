@@ -1,8 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { addResult, practiceTexts, readResults, RESULTS_KEY } from './demoData.ts'
 import type { TrainingResult } from './demoData.ts'
-
-const storedValues = new Map<string, string>()
+import { addResult, practiceTexts, readResults, RESULTS_KEY } from './demoData.ts'
 
 function makeResult(id: number): TrainingResult {
   return {
@@ -25,35 +22,23 @@ describe('practiceTexts', () => {
 
 describe('хранение результатов обучения', () => {
   beforeEach(() => {
-    storedValues.clear()
-    vi.stubGlobal('localStorage', {
-      getItem(key: string): string | null {
-        return storedValues.get(key) ?? null
-      },
-      setItem(key: string, value: string): void {
-        storedValues.set(key, value)
-      },
-    })
-  })
-
-  afterEach(() => {
-    vi.unstubAllGlobals()
+    localStorage.clear()
   })
 
   it('возвращает пустой список, если в хранилище нет результатов или неверный JSON', () => {
     expect(readResults()).toEqual([])
-    storedValues.set(RESULTS_KEY, '{invalid')
+    localStorage.setItem(RESULTS_KEY, '{invalid')
     expect(readResults()).toEqual([])
   })
 
   it('фильтрует недопустимые строки и возвращает действительные сохраненные результаты', () => {
-    storedValues.set(RESULTS_KEY, JSON.stringify([makeResult(1), { id: 'bad' }]))
+    localStorage.setItem(RESULTS_KEY, JSON.stringify([makeResult(1), { id: 'bad' }]))
 
     expect(readResults()).toEqual([makeResult(1)])
   })
 
   it('сначала добавляются новые результаты, а сохраненная история ограничивается сотней строк', () => {
-    storedValues.set(RESULTS_KEY, JSON.stringify(Array.from({ length: 100 }, (_, index) => makeResult(index))))
+    localStorage.setItem(RESULTS_KEY, JSON.stringify(Array.from({ length: 100 }, (_, index) => makeResult(index))))
 
     const results = addResult(makeResult(100))
 

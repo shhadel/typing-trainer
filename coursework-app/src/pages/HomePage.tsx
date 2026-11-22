@@ -1,12 +1,13 @@
-import type { ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
+import type { ReactElement } from 'react'
 import { practiceTexts, readResults } from '../data/demoData.ts'
 
 export default function HomePage(): ReactElement {
   const results = readResults()
   const best = results.reduce((max, result) => Math.max(max, result.cpm || 0), 0)
   const accuracy = results.length ? Math.round(results.reduce((sum, result) => sum + result.accuracy, 0) / results.length) : 0
+
   return (
     <>
       <PageTitle eyebrow="ПЕЧАТАЙ В СВОЁМ РИТМЕ" title="Привет, гонщик" description="Набирай точнее, ускоряйся и обгоняй свой предыдущий результат!" action={<Link to="/train"><Button>Начать заезд</Button></Link>} />

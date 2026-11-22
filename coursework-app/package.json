@@ -8,8 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "lint": "eslint src vite.config.ts",
     "lint:fix": "eslint src vite.config.ts --fix",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test": "jest --config jest.config.cjs --runInBand",
+    "test:coverage": "jest --config jest.config.cjs --coverage --coverageProvider=v8 --runInBand",
     "preview": "vite preview"
   },
   "dependencies": {

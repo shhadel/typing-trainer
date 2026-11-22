@@ -8,8 +8,8 @@
     "build": "tsc --project tsconfig.json --noEmit",
     "lint": "eslint src",
     "lint:fix": "eslint src --fix",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage"
+    "test": "jest --config jest.config.cjs --runInBand",
+    "test:coverage": "jest --config jest.config.cjs --coverage --coverageProvider=v8 --runInBand"
   },
   "exports": {
     ".": {

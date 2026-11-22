@@ -8,6 +8,7 @@ interface RaceTrackProps {
 export default function RaceTrack({ progress = 0, ghostProgress = 0 }: RaceTrackProps): ReactElement {
   const player = Math.min(100, Math.max(0, progress))
   const ghost = Math.min(100, Math.max(0, ghostProgress))
+
   return (
     <div className="race-track" aria-label={`Прогресс заезда ${Math.round(player)} процентов`}>
       <div className="track-lane">

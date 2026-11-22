@@ -20,6 +20,7 @@ export default function PracticeText({ target, value, onChange, onKeyDown, disab
         {Array.from(target).map((char, index) => {
           const typed = value[index]
           const state = typed == null ? '' : typed === char ? 'char--correct' : 'char--wrong'
+
           return <span key={`${index}-${char}`} className={state}>{char}</span>
         })}
       </p>
