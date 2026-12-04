@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
 import type { ReactElement } from 'react'
-import { practiceTexts, readResults } from '../data/demoData.ts'
+import { practiceTexts } from '../data/texts.ts'
+import { readResults } from '../data/resultStorage.ts'
 
 export default function HomePage(): ReactElement {
   const results = readResults()
@@ -30,7 +31,13 @@ export default function HomePage(): ReactElement {
           </div>
         </Card>
         <Card className="text-list-card">
-          <div className="card-heading"><div><span className="ui-eyebrow">КАТАЛОГ</span><h2>Тексты для старта</h2></div><Link to="/texts" className="text-link">Все тексты</Link></div>
+          <div className="card-heading">
+            <div>
+              <span className="ui-eyebrow">КАТАЛОГ</span>
+              <h2>Тексты для старта</h2>
+            </div>
+            <Link to="/texts" className="text-link">Все тексты</Link>
+          </div>
           {practiceTexts.slice(0, 2).map((text) => <Link className="mini-text-row" to={`/texts/${text.id}`} key={text.id}><span className="mini-text-icon">Aa</span><span><strong>{text.title}</strong><small>{text.category} · {text.duration}</small></span><span className="row-arrow">↗</span></Link>)}
         </Card>
       </section>

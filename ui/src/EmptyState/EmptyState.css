@@ -1,0 +1,15 @@
+.ui-empty-state {
+    text-align: center;
+    padding: 38px 20px;
+    color: #666;
+}
+
+.ui-empty-state__mark {
+    font-size: 1.8rem;
+    color: #356db5;
+}
+
+.ui-empty-state h3 {
+    color: #222;
+    margin-bottom: 5px;
+}

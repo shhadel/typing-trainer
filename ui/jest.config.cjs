@@ -1,20 +1,12 @@
 module.exports = {
   testEnvironment: 'jsdom',
   testMatch: ['<rootDir>/src/**/*.test.tsx'],
-  transform: {
-    '^.+\\.[tj]sx?$': [
-      '@swc/jest',
-      {
-        jsc: {
-          parser: { syntax: 'typescript', tsx: true },
-          transform: { react: { runtime: 'automatic' } },
-        },
-        module: { type: 'commonjs' },
-      },
-    ],
-  },
+  transform: { '^.+\\.[tj]sx?$': '<rootDir>/../jest.transformer.cjs' },
   coverageProvider: 'v8',
-  collectCoverageFrom: ['src/index.tsx'],
+  collectCoverageFrom: [
+    'src/**/*.tsx',
+    '!src/**/*.test.tsx',
+  ],
   coverageThreshold: {
     global: {
       branches: 70,

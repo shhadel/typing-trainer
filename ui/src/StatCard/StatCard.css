@@ -1,0 +1,16 @@
+.ui-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 108px;
+}
+
+.ui-stat-card__label, .ui-stat-card__note { 
+    color: #666; 
+    font-size: .84rem;
+}
+
+.ui-stat-card__value { 
+    font-size: 1.8rem; 
+    letter-spacing: -.03em;
+}

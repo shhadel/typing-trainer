@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import type { ChangeEventHandler, ClipboardEventHandler, KeyboardEventHandler, ReactElement } from 'react'
 
 interface PracticeTextProps {
@@ -10,6 +11,10 @@ interface PracticeTextProps {
 }
 
 export default function PracticeText({ target, value, onChange, onKeyDown, disabled, onPaste }: PracticeTextProps): ReactElement {
+  const targetCharacters = Array.from(target)
+  const typedCharacters = Array.from(value)
+  const cursorIndex = typedCharacters.length
+
   return (
     <div className="practice-panel">
       <div className="practice-label">
@@ -17,12 +22,16 @@ export default function PracticeText({ target, value, onChange, onKeyDown, disab
         <span>Печатайте в поле ниже</span>
       </div>
       <p className="target-text" aria-label="Текст для набора">
-        {Array.from(target).map((char, index) => {
-          const typed = value[index]
+        {targetCharacters.map((char, index) => {
+          const typed = typedCharacters[index]
           const state = typed == null ? '' : typed === char ? 'char--correct' : 'char--wrong'
 
-          return <span key={`${index}-${char}`} className={state}>{char}</span>
+          return <Fragment key={`${index}-${char}`}>
+            {index === cursorIndex && !disabled && <span className="typing-cursor" aria-hidden="true" />}
+            <span className={state}>{char}</span>
+          </Fragment>
         })}
+        {cursorIndex >= targetCharacters.length && !disabled && <span className="typing-cursor" aria-hidden="true" />}
       </p>
       <textarea
         className="typing-input"

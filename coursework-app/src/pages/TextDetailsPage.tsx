@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { Button, Card, PageTitle } from '@typing-trainer/ui'
 import type { ReactElement } from 'react'
-import { practiceTexts } from '../data/demoData.ts'
+import { practiceTexts } from '../data/texts.ts'
 
 export default function TextDetailsPage(): ReactElement {
   const { textId } = useParams()

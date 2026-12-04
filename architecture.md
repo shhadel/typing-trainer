@@ -10,8 +10,12 @@
 
 - src/pages/ - HomePage.tsx, TrainingPage.tsx, StatisticsPage.tsx, TextsPage.tsx, TextDetailsPage.tsx, NotFoundPage.tsx.
 - src/components/ - AppLayout.tsx, SidebarNav.tsx, PracticeText.tsx, RaceTrack.tsx.
-- src/data/demoData.ts - демонстрационные тексты, типы и хранение результатов в localStorage.
-- src/data/demoData.test.ts - тесты данных и локального хранения.
+- src/data/model.ts - типы текстов, попыток и рассчитанных метрик.
+- src/data/texts.ts - каталог из 14 демонстрационных текстов.
+- src/data/resultStorage.ts - чтение и сохранение истории попыток в localStorage.
+- src/data/resultStorage.test.ts - тесты локального хранения результатов.
+- src/data/metrics.ts - расчёт скорости, точности и количества ошибок.
+- src/data/metrics.test.ts - тесты расчёта метрик.
 - src/App.tsx - описание маршрутов.
 - src/main.tsx - точка входа, BrowserRouter и подключение стилей.
 - src/index.css - стили приложения.
@@ -21,9 +25,9 @@
 
 Назначение - общие React-компоненты и их стили.
 
-- src/index.tsx - компоненты и их типы.
-- src/index.test.tsx - тесты компонентов.
-- src/styles.css - стили библиотеки.
+- src/index.ts - публичные экспорты компонентов и их типов.
+- src/Button/, src/Card/, src/StatCard/, src/PageTitle/, src/EmptyState/ - папки компонентов с отдельными реализациями, стилями и тестами.
+- src/styles.css - общий файл, подключающий стили компонентов.
 - tsconfig.json, jest.config.cjs - настройки TypeScript и тестов.
 
 ## Компоненты
@@ -32,8 +36,11 @@
 
 - AppLayout выводит общую навигацию и активную страницу.
 - SidebarNav содержит ссылки на разделы.
-- PracticeText показывает текст и поле для набора.
-- RaceTrack показывает прогресс тренировки.
+- PracticeText показывает текст для набора, подсвечивает верные и ошибочные символы и положение курсора.
+- RaceTrack показывает прогресс пользователя и темп личного рекорда для текущего текста.
+- TrainingPage управляет ходом тренировки, обновляет метрики и сохраняет завершённую попытку.
+- StatisticsPage показывает сводные показатели, историю попыток и графики скорости и точности.
+- TextsPage фильтрует каталог демонстрационных текстов по категориям.
 
 В `ui`:
 
@@ -42,6 +49,8 @@
 - StatCard - показатель с подписью.
 - PageTitle - заголовок и описание страницы.
 - EmptyState - сообщение для пустого списка.
+
+Каждый компонент находится в отдельной папке и содержит собственные стили и тесты. `src/index.ts` служит только публичной точкой экспорта.
 
 ## Библиотеки
 
@@ -61,7 +70,7 @@
 BrowserRouter находится в src/main.tsx. Все страницы вложены в AppLayout.
 
 - / - HomePage, главная страница.
-- /train - TrainingPage, тренировка с текстом по умолчанию.
+- /train - TrainingPage, тренировка со случайным демонстрационным текстом.
 - /train?textId=1 - тренировка с выбранным текстом.
 - /stats - StatisticsPage, история и показатели.
 - /texts - TextsPage, каталог.

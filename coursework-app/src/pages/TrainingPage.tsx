@@ -2,14 +2,20 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
 import type { KeyboardEvent, ReactElement } from 'react'
-import type { TrainingResult } from '../data/demoData.ts'
-import { addResult, practiceTexts, readResults } from '../data/demoData.ts'
+import type { TrainingResult } from '../data/model.ts'
+import { calculateMetrics } from '../data/metrics.ts'
+import { practiceTexts } from '../data/texts.ts'
+import { addResult, readResults } from '../data/resultStorage.ts'
 import PracticeText from '../components/PracticeText.tsx'
 import RaceTrack from '../components/RaceTrack.tsx'
 
 export default function TrainingPage(): ReactElement {
   const [searchParams] = useSearchParams()
-  const text = practiceTexts.find((item) => item.id === searchParams.get('textId')) || practiceTexts[0]
+  const [text] = useState(() => {
+    const selectedText = practiceTexts.find((item) => item.id === searchParams.get('textId'))
+
+    return selectedText || practiceTexts[Math.floor(Math.random() * practiceTexts.length)]
+  })
   const [value, setValue] = useState<string>('')
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [elapsed, setElapsed] = useState<number>(0)
@@ -19,7 +25,9 @@ export default function TrainingPage(): ReactElement {
   const [errors, setErrors] = useState<number>(0)
   const doneRef = useRef(false)
   const target = text.text
-  const best = readResults().reduce((max, item) => Math.max(max, item.cpm || 0), 0)
+  const best = readResults()
+    .filter((item) => item.textTitle === text.title)
+    .reduce((max, item) => Math.max(max, item.cpm || 0), 0)
 
   useEffect(() => {
     if (!startedAt || result) return undefined
@@ -32,12 +40,10 @@ export default function TrainingPage(): ReactElement {
     if (value.length < target.length || doneRef.current) return
     doneRef.current = true
     const seconds = Math.max(1, (Date.now() - (startedAt || Date.now())) / 1000)
-    const finalErrors = Array.from(target).reduce((count, char, index) => count + (value[index] === char ? 0 : 1), 0)
+    const metrics = calculateMetrics({ target, typed: value, elapsedSeconds: seconds, correctCharacters: correct, totalKeystrokes: total, rawErrors: errors })
     const attempt = {
       id: Date.now(), textTitle: text.title,
-      cpm: Math.round(correct * 60 / seconds),
-      accuracy: total ? Math.round(correct / total * 100) : 100,
-      rawErrors: errors, remainingErrors: finalErrors,
+      ...metrics,
       createdAt: new Date().toISOString(),
     }
 
@@ -64,13 +70,15 @@ export default function TrainingPage(): ReactElement {
     setValue(''); setStartedAt(null); setElapsed(0); setResult(null)
   }
 
-  const cpm = startedAt ? Math.round(correct * 60 / Math.max(elapsed, 0.1)) : 0
-  const accuracy = total ? Math.round(correct / total * 100) : 100
+  const liveMetrics = calculateMetrics({ target, typed: value, elapsedSeconds: elapsed, correctCharacters: correct, totalKeystrokes: total, rawErrors: errors })
+  const cpm = startedAt ? liveMetrics.cpm : 0
+  const accuracy = liveMetrics.accuracy
   const progress = target.length ? value.length / target.length * 100 : 0
+  const ghostProgress = best && target.length ? best * elapsed / (60 * target.length) * 100 : 0
 
   return (
     <>
-      <PageTitle eyebrow="ЗАЕЗД № 01" title="Приготовься" description="Набирай текст ниже. Твоя машинка движется вместе с каждым символом." action={<Button variant="ghost" onClick={restart}>↺ Сначала</Button>} />
+      <PageTitle eyebrow="ЗАЕЗД" title="Приготовься" description="Набирай текст ниже. Твоя машинка движется вместе с каждым символом." action={<Button variant="ghost" onClick={restart}>↺ Сначала</Button>} />
       <Card className="race-card">
         <div className="race-card-heading">
           <div>
@@ -79,12 +87,7 @@ export default function TrainingPage(): ReactElement {
           </div>
           <span className="race-tag">⏱ {text.duration}</span>
         </div>
-        <RaceTrack progress={progress} ghostProgress={best ? Math.min(88, best / 8) : 0} />
-        <div className="track-legend">
-          <span>
-            <i className="legend-dot"/> ТЫ</span>
-          <span><i className="legend-dot legend-dot--ghost"/> ТВОЙ ЛИЧНЫЙ РЕКОРД</span>
-        </div>
+        <RaceTrack progress={progress} ghostProgress={ghostProgress} />
       </Card>
       <section className="training-metrics">
         <StatCard label="Чистая скорость" value={`${cpm} ЗПМ`} note="верные знаки в минуту" />
