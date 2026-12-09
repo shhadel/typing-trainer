@@ -13,6 +13,7 @@ function isTrainingResult(value: unknown): value is TrainingResult {
     && typeof result.rawErrors === 'number'
     && typeof result.remainingErrors === 'number'
     && typeof result.createdAt === 'string'
+    && Number.isFinite(Date.parse(result.createdAt))
 }
 
 export function readResults(): TrainingResult[] {

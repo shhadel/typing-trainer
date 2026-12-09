@@ -1,5 +1,6 @@
-import { Fragment } from 'react'
-import type { ChangeEventHandler, ClipboardEventHandler, KeyboardEventHandler, ReactElement } from 'react'
+import { Fragment, useState } from 'react'
+
+import type { ChangeEvent, ChangeEventHandler, ClipboardEventHandler, KeyboardEventHandler, ReactElement, SyntheticEvent } from 'react'
 
 interface PracticeTextProps {
   target: string
@@ -13,7 +14,19 @@ interface PracticeTextProps {
 export default function PracticeText({ target, value, onChange, onKeyDown, disabled, onPaste }: PracticeTextProps): ReactElement {
   const targetCharacters = Array.from(target)
   const typedCharacters = Array.from(value)
-  const cursorIndex = typedCharacters.length
+  const [cursorIndex, setCursorIndex] = useState(typedCharacters.length)
+  const visibleCursorIndex = value ? cursorIndex : 0
+
+  function updateCursor(event: SyntheticEvent<HTMLTextAreaElement>): void {
+    const position = event.currentTarget.selectionStart
+
+    setCursorIndex(Array.from(event.currentTarget.value.slice(0, position)).length)
+  }
+
+  function handleChange(event: ChangeEvent<HTMLTextAreaElement>): void {
+    onChange(event)
+    updateCursor(event)
+  }
 
   return (
     <div className="practice-panel">
@@ -27,17 +40,20 @@ export default function PracticeText({ target, value, onChange, onKeyDown, disab
           const state = typed == null ? '' : typed === char ? 'char--correct' : 'char--wrong'
 
           return <Fragment key={`${index}-${char}`}>
-            {index === cursorIndex && !disabled && <span className="typing-cursor" aria-hidden="true" />}
+            {index === visibleCursorIndex && !disabled && <span className="typing-cursor" aria-hidden="true" />}
             <span className={state}>{char}</span>
           </Fragment>
         })}
-        {cursorIndex >= targetCharacters.length && !disabled && <span className="typing-cursor" aria-hidden="true" />}
+        {visibleCursorIndex >= targetCharacters.length && !disabled && <span className="typing-cursor" aria-hidden="true" />}
       </p>
       <textarea
         className="typing-input"
         value={value}
-        onChange={onChange}
+        onChange={handleChange}
         onKeyDown={onKeyDown}
+        onKeyUp={updateCursor}
+        onClick={updateCursor}
+        onSelect={updateCursor}
         onPaste={onPaste}
         disabled={disabled}
         placeholder="Начните набирать здесь…"

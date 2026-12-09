@@ -3,9 +3,9 @@ import stylistic from '@stylistic/eslint-plugin'
 import importPlugin from 'eslint-plugin-import'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
+import { defineConfig, globalIgnores } from 'eslint/config'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
-import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   globalIgnores(['**/coverage/**', '**/dist/**', '**/node_modules/**']),
@@ -44,7 +44,8 @@ export default defineConfig([
         'error',
         {
           groups: ['builtin', 'external', 'type', 'parent', 'sibling', 'index'],
-          'newlines-between': 'ignore',
+          'newlines-between': 'always',
+          alphabetize: { order: 'asc', caseInsensitive: true },
         },
       ],
     }

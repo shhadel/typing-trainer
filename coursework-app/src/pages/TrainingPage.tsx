@@ -1,13 +1,15 @@
+import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
-import type { KeyboardEvent, ReactElement } from 'react'
+
 import type { TrainingResult } from '../data/model.ts'
-import { calculateMetrics } from '../data/metrics.ts'
-import { practiceTexts } from '../data/texts.ts'
-import { addResult, readResults } from '../data/resultStorage.ts'
+import type { KeyboardEvent, ReactElement } from 'react'
+
 import PracticeText from '../components/PracticeText.tsx'
 import RaceTrack from '../components/RaceTrack.tsx'
+import { calculateMetrics } from '../data/metrics.ts'
+import { addResult, readResults } from '../data/resultStorage.ts'
+import { practiceTexts } from '../data/texts.ts'
 
 export default function TrainingPage(): ReactElement {
   const [searchParams] = useSearchParams()
@@ -56,7 +58,8 @@ export default function TrainingPage(): ReactElement {
     if (event.key.length !== 1 || event.metaKey || event.ctrlKey || event.altKey || doneRef.current) return
     if (!startedAt) setStartedAt(Date.now())
     setTotal((count) => count + 1)
-    const expected = target[value.length]
+    const characterIndex = Array.from(value.slice(0, event.currentTarget.selectionStart)).length
+    const expected = Array.from(target)[characterIndex]
 
     if (event.key === expected) setCorrect((count) => count + 1)
     else setErrors((count) => count + 1)
