@@ -1,5 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+
 import { StatCard } from './StatCard.tsx'
 
 it('отображает метку, значение и необязательное примечание', () => {

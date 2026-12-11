@@ -1,5 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+
 import { EmptyState } from './EmptyState.tsx'
 
 it('отображает его заголовок и пояснительное содержание', () => {

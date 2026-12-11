@@ -1,7 +1,9 @@
-import { Link } from 'react-router-dom'
 import { Card, PageTitle } from '@typing-trainer/ui'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
+
 import { practiceTexts } from '../data/texts.ts'
 
 const categories = ['Все тексты', 'Разминка', 'Природа', 'Технологии'] as const

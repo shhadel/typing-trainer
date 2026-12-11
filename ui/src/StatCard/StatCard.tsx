@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode } from 'react'
+
 import { Card } from '../Card/Card.tsx'
 
 export interface StatCardProps { label: string; value: ReactNode; note?: ReactNode }

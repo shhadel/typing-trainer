@@ -1,4 +1,5 @@
 import type { TrainingResult } from './model.ts'
+
 import { addResult, readResults, RESULTS_KEY } from './resultStorage.ts'
 
 function makeResult(id: number): TrainingResult {

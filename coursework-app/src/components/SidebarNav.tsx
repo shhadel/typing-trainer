@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
 
 const links = [

@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
 import { Button, PageTitle } from '@typing-trainer/ui'
+import { Link } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
 
 export default function NotFoundPage(): ReactElement {

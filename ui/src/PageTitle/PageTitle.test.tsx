@@ -1,5 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+
 import { PageTitle } from './PageTitle.tsx'
 
 it('отображает заголовок, описание и действие', () => {

@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
 import { Button, Card, PageTitle, StatCard } from '@typing-trainer/ui'
+import { Link } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
-import { practiceTexts } from '../data/texts.ts'
+
 import { readResults } from '../data/resultStorage.ts'
+import { practiceTexts } from '../data/texts.ts'
 
 export default function HomePage(): ReactElement {
   const results = readResults()

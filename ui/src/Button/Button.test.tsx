@@ -1,5 +1,6 @@
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+
 import { Button } from './Button.tsx'
 
 describe('Button', () => {

@@ -1,12 +1,14 @@
 import { Route, Routes, useLocation } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
+
 import AppLayout from './components/AppLayout.tsx'
 import HomePage from './pages/HomePage.tsx'
-import TrainingPage from './pages/TrainingPage.tsx'
-import StatisticsPage from './pages/StatisticsPage.tsx'
-import TextsPage from './pages/TextsPage.tsx'
-import TextDetailsPage from './pages/TextDetailsPage.tsx'
 import NotFoundPage from './pages/NotFoundPage.tsx'
+import StatisticsPage from './pages/StatisticsPage.tsx'
+import TextDetailsPage from './pages/TextDetailsPage.tsx'
+import TextsPage from './pages/TextsPage.tsx'
+import TrainingPage from './pages/TrainingPage.tsx'
 
 function TrainingRoute(): ReactElement {
   const location = useLocation()

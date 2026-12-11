@@ -1,6 +1,8 @@
-import { Link } from 'react-router-dom'
 import { Button, Card, EmptyState, PageTitle, StatCard } from '@typing-trainer/ui'
+import { Link } from 'react-router-dom'
+
 import type { ReactElement } from 'react'
+
 import { readResults } from '../data/resultStorage.ts'
 
 interface TrendChartProps {
