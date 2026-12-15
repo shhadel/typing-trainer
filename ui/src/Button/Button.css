@@ -1,0 +1,29 @@
+.ui-button {
+    border: 1px solid #245c9f;
+    border-radius: 3px;
+    padding: 10px 15px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.ui-button:hover {
+    background: #dce8f5;
+}
+.ui-button--primary {
+    background: #356db5;
+    color: #fff;
+}
+.ui-button--primary:hover {
+    background: #285b9b;
+}
+.ui-button--secondary {
+    background: #e7eef7;
+    color: #244d7c;
+    border-color: #a9bfd8;
+}
+.ui-button--ghost {
+    background: #fff;
+    color: #333;
+    border-color: #aaa;
+}
